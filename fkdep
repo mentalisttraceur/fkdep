@@ -5,7 +5,7 @@
 
 print_version()
 {
-    printf '%s\n' 'fkdep 3.0.0'
+    printf '%s\n' 'fkdep 4.0.0'
 }
 
 
