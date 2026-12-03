@@ -200,5 +200,5 @@ mv "$deb" "$workdir"/ || exit 1
 cd "$workdir" || exit 1
 rm -r "$tempdir" || exit 1
 
-# "Return" the path to the generated .deb file
-printf '%s\n' "$workdir"/"$deb"
+# "Return" the name of the generated .deb file
+printf '%s\n' "$deb"
