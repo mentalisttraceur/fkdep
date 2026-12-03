@@ -140,7 +140,8 @@ then
 fi
 
 
-workdir=`mktemp -d /tmp/fkdep.XXXXXX` || exit 1
+workdir=`mktemp -d fkdep.XXXXXX` || exit 1
+workdir=`pwd`/$workdir || exit 1
 
 subdir=$workdir/sub
 mkdir "$subdir" || exit 1
