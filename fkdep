@@ -141,15 +141,14 @@ then
 fi
 
 
-workdir=`mktemp -d fkdep.XXXXXX` || exit 1
-workdir=`pwd`/$workdir || exit 1
-
-subdir=$workdir/sub
+workdir=`pwd` || exit 1
+tempdir=$workdir/`mktemp -d fkdep.XXXXXX` || exit 1
+subdir=$tempdir/sub
 mkdir "$subdir" || exit 1
 
 # First, while subdir is blank, generate data.tar.gz
 cd "$subdir" || exit 1
-tar -czf "$workdir"/data.tar.gz . || exit 1
+tar -czf "$tempdir"/data.tar.gz . || exit 1
 
 # Now creating the files needed for control.tar.gz
 cat >"$subdir"/changelog <<CHANGELOG || exit 1
@@ -180,8 +179,8 @@ it is automatically in the public domain.
 COPYRIGHT
 
 # Package the control files, then clean them up.
-tar -czf "$workdir"/control.tar.gz . || exit 1
-cd "$workdir" || exit 1
+tar -czf "$tempdir"/control.tar.gz . || exit 1
+cd "$tempdir" || exit 1
 rm -r "$subdir" || exit 1
 
 printf '2.0\n' >debian-binary || exit 1
@@ -197,7 +196,9 @@ ar_add_file debian-binary "$timestamp" >>"$deb" || exit 1
 ar_add_file control.tar.gz "$timestamp" >>"$deb" || exit 1
 ar_add_file data.tar.gz "$timestamp" >>"$deb" || exit 1
 
-rm data.tar.gz control.tar.gz debian-binary || exit 1
+mv "$deb" "$workdir"/ || exit 1
+cd "$workdir" || exit 1
+rm -r "$tempdir" || exit 1
 
 # "Return" the path to the generated .deb file
 printf '%s\n' "$workdir"/"$deb"
