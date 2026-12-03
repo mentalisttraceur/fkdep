@@ -42,6 +42,7 @@ ar_add_file()
     filename=$1
     timestamp=$2
     size=`wc -c "$filename"` || return 1
+    size=${size%% *}
 
     printf '%-16s%-12s0     0     100644  %-10s`\n' \
         "$filename" "$timestamp" "$size" || return 1
