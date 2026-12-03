@@ -74,7 +74,6 @@ case $1 in
     printf '%s\n' "$0: bad option: $1" 1>&2
     exit 1
 esac
-shift
 
 
 case $# in
