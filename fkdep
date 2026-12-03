@@ -133,7 +133,7 @@ fi
 # Finally, check the upstream-revision portion. `:` and `-` are only
 # matched if their variables were filled in the prior conditionals.
 if ! printf %s "$upstream_revision" \
-        | grep -q '^[0-9][a-zA-Z0-9+.~'"$colon""$dash"']*$'
+     | grep -q '^[0-9][a-zA-Z0-9+.~'"$colon""$dash"']*$'
 then
     printf '%s\n' "$0: bad version: $version" 1>&2
     exit 1
