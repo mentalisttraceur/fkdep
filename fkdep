@@ -173,8 +173,9 @@ case $package_created in fkdep-"$package_provided")
 esac
 
 printf '%s\n' \
-  'This is an auto-generated package, so copyright does not' \
-  'apply and it is automatically in the public domain.' \
+  'This is an auto-generated package,' \
+  'so copyright does not apply and' \
+  'it is automatically in the public domain.' \
    >"$subdir"/copyright || exit 1
 
 # Package the control files, then clean them up.
