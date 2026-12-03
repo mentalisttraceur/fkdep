@@ -173,10 +173,11 @@ case $package_created in fkdep-"$package_provided")
 esac
 
 printf '%s\n' \
-  'This is an auto-generated package,' \
-  'so copyright does not apply and' \
-  'it is automatically in the public domain.' \
-   >"$subdir"/copyright || exit 1
+cat >"$subdir"/copyright <<COPYRIGHT || exit 1
+This is an auto-generated package,
+so copyright does not apply and
+it is automatically in the public domain.
+COPYRIGHT
 
 # Package the control files, then clean them up.
 tar -czf "$workdir"/control.tar.gz . || exit 1
