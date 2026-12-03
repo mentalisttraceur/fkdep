@@ -147,7 +147,7 @@ workdir=`pwd`/$workdir || exit 1
 subdir=$workdir/sub
 mkdir "$subdir" || exit 1
 
-# Using directory first, while it's blank, to generate data.tar.gz
+# First, while subdir is blank, generate data.tar.gz
 cd "$subdir" || exit 1
 tar -czf "$workdir"/data.tar.gz . || exit 1
 
