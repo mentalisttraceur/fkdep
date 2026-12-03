@@ -120,7 +120,7 @@ fi
 
 # If there's a 'debian-revision' portion, strip it off, and allow
 # dashes to be matched in the upstream-revision portion.
-if debian_revision=`printf %s "$version_without_epoch"
+if debian_revision=`printf %s "$version_without_epoch" \
                     | grep -o -- '-[a-zA-Z0-9+.~]\{1,\}$'`
 then
     upstream_revision=${version_without_epoch%"$debian_revision"}
